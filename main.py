@@ -1,5 +1,5 @@
 import os
-i=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output');f=os.listdir(i)[0]
+E=os.getenv;i=E('MAKEFUN_INPUT_DIR','/input');o=E('MAKEFUN_OUTPUT_DIR','/output');f=os.listdir(i)[0]
 t=open(i+'/'+f).read().split();o=open(o+'/'+f[:-2]+'out','w').write;j=1
 while t[j:]:
  R,w=map(int,t[j:j+2]);j+=2;w+=1;g='#'*w+'#'.join(t[j:j+R])+'#'*w;j+=R
@@ -7,4 +7,4 @@ while t[j:]:
  for p in q:
   for u in 1,-1,w,-w:
    if g[x:=p+u]!='#'and x not in d:d[x]=d[p]+1;q+=x,
- o(f"{d.get(g.index('E'),-1)}\n")
+ o(f"{d.get(g.find('E'),-1)}\n")
